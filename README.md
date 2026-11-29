@@ -8,9 +8,9 @@ No coins, no upgrades, no quests. Just vibes. ☁️
 
 ## What she does
 
-- Wanders around on her own and naps on the bed, the window sill or the floor
+- Wanders around on her own and naps on the bed, the window sill or the floor, jumping up and down between them
 - Tap her for a happy little reaction 💕
-- Press and drag to pick her up and put her somewhere new
+- Press and drag to pick her up and put her on the bed, the window sill or the floor (drop her anywhere else and she hops to the nearest of those)
 
 ## Things to click
 
@@ -28,6 +28,8 @@ Time of day follows your real clock unless you pick one yourself.
 - **Sounds:** lofi music, gentle rain and soft nature sounds, each with its own volume
 - **Cozy Mode:** hides every button so it's just the room (press `H` to toggle)
 - Your choices are remembered in your browser
+
+Version 1.0.1
 
 ## Run it locally
 

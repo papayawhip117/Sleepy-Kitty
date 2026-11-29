@@ -27,8 +27,9 @@ const [wx0, wy0, wx1, wy1] = scene.window;
 const kitty = createKitty(kittyImg, kittyMeta, K, {
   floor: { x0: 200, x1: 425, y0: 240, y1: 268, bedX: 296, yFront: 262 },
   perches: {   // the only places she may lie down besides the floor
-    bed: { approach: { x: 292, y: 263 }, spot: { x: 372, y: 224 }, spotMin: 340, spotMax: 420, zone: [305, 180, 445, 245] },
-    sill: { approach: { x: 245, y: 240 }, spot: { x: 245, y: 192 }, spotMin: 205, spotMax: 290, zone: [195, 150, 300, 205] },
+    bed: { spot: { x: 372, y: 224 }, spotMin: 345, spotMax: 410, zone: [330, 180, 445, 245] },
+    // dropping her anywhere over the window puts her on the sill (the potted plant sits on its left end)
+    sill: { spot: { x: 245, y: 192 }, spotMin: 205, spotMax: 315, zone: [wx0, wy0 - 10, wx1, 205] },
   },
 });
 
@@ -343,7 +344,7 @@ canvas.addEventListener('click', (ev) => {
 });
 
 // Kitty pointer controls: tap her for a happy reaction, press and drag to pick her up, release to drop her
-// (over the bed she lands on it, otherwise on the floor).
+// (only ever onto the bed, the window sill or the floor: anywhere else she goes to the nearest of those).
 const toRoom = (ev) => { const r = canvas.getBoundingClientRect(), dpr = canvas.width / r.width; return [((ev.clientX - r.left) * dpr - view.ox) / view.s, ((ev.clientY - r.top) * dpr - view.oy) / view.s]; };
 let suppressClick = false;
 canvas.addEventListener('pointerdown', (ev) => { const [x, y] = toRoom(ev); if (kitty.hit(x, y)) { kitty.down(x, y); suppressClick = true; canvas.setPointerCapture(ev.pointerId); canvas.style.cursor = 'grabbing'; } });
